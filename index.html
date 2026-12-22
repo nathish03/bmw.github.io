@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMW Cars Guide</title>
+<style>
+/* EDIT ZONE 1: COLOURS AND FONTS */
+:root {
+  --main-color: #0B1F3A;
+  --background-color: #F3F6FA;
+  --accent-color: #0066B1;
+  --text-color: #17202E;
+  --heading-font: "Trebuchet MS", sans-serif;
+  --body-font: Verdana, sans-serif;
+  --corner: 12px;
+
+  /* EDIT ZONE 2: ANIMATION */
+  --fade-time: 0.8s;
+  --fade-distance: 40px;
+  --hover-time: 0.3s;
+  --hover-lift: -8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--background-color); color: var(--text-color); font-family: var(--body-font); line-height: 1.6; }
+h1, h2, h3, summary { font-family: var(--heading-font); }
+h1 { font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.2; }
+h2 { color: var(--main-color); margin-bottom: 16px; }
+header { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 12px 20px; background: var(--main-color); color: white; }
+nav { display: flex; flex-wrap: wrap; gap: 14px; }
+nav a { color: white; text-decoration: none; }
+section { max-width: 900px; margin: 0 auto; padding: 48px 20px; text-align: center; scroll-margin-top: 90px; }
+.button { display: inline-block; background: var(--accent-color); color: white; border: 0; border-radius: var(--corner); padding: 10px 20px; font: inherit; text-decoration: none; cursor: pointer; }
+.button.active { background: var(--main-color); }
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; align-items: start; }
+details { border: 2px solid var(--accent-color); border-radius: var(--corner); padding: 20px 12px; transition: transform var(--hover-time); }
+details:hover { transform: translateY(var(--hover-lift)); }
+details[hidden] { display: none; }
+summary { cursor: pointer; font-size: 1.15rem; font-weight: bold; }
+.price { color: var(--accent-color); font-weight: bold; margin-top: 10px; }
+.fade { opacity: 0; transform: translateY(var(--fade-distance)); transition: opacity var(--fade-time), transform var(--fade-time); }
+.fade.show { opacity: 1; transform: none; }
+footer { background: var(--main-color); color: white; text-align: center; padding: 24px; font-size: 0.85rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade, details { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER SECTION -->
+<header>
+  <strong>🚘 BMW Cars Guide</strong>
+  <nav><a href="#about">About</a><a href="#featured">Featured</a><a href="#cars">Cars</a><a href="#hours">Hours</a><a href="#contact">Contact</a></nav>
+</header>
+
+<!-- HERO SECTION -->
+<section>
+  <h1>Explore BMW series and prices</h1>
+  <p>Pick a car and tap it to see the price.</p><br>
+  <a class="button" href="#cars">See BMW Cars</a>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+  <h2>About BMW</h2>
+  <p>BMW is a German maker of cars and motorcycles. This page covers selected cars sold in India: sedans, X SUVs, electric i cars and M performance cars.</p>
+</section>
+
+<!-- FEATURED SECTION -->
+<section id="featured">
+  <h2>Featured car</h2>
+  <p>⭐ BMW 3 Series Long Wheelbase</p>
+  <p class="price">Rs. 60.60 – 64.20 lakh</p>
+</section>
+
+<!-- CARS SECTION -->
+<section id="cars">
+  <h2>BMW cars</h2>
+  <div class="filters">
+    <button class="button" data-filter="all">All</button>
+    <button class="button" data-filter="sedan">Sedan</button>
+    <button class="button" data-filter="suv">SUV</button>
+    <button class="button" data-filter="electric">Electric</button>
+    <button class="button" data-filter="m">M</button>
+  </div>
+  <div class="cards" id="list"></div>
+  <p><br>Ex-showroom prices from CarDekho, December 2026. On-road price is higher. Check with a dealer.</p>
+</section>
+
+<!-- OPENING HOURS SECTION -->
+<section id="hours">
+  <h2>Showroom hours</h2>
+  <p>Add details here</p>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+  <h2>Contact</h2>
+  <p>📍 Address: Add details here</p>
+  <p>📞 Phone: Add details here</p>
+</section>
+
+<!-- FOOTER SECTION -->
+<footer>Student project. Not an official BMW website.</footer>
+
+<script>
+// EDIT ZONE 3: SETTINGS
+const FADE_START = 0.2;
+const FIRST_FILTER = "all";
+
+// Car data: [name, type, price]
+const CARS = [
+  ["2 Series Gran Coupe", "sedan", "45.80 – 48.90 lakh"],
+  ["3 Series Long Wheelbase", "sedan", "60.60 – 64.20 lakh"],
+  ["3 Series", "sedan", "77.80 lakh"],
+  ["5 Series", "sedan", "77 lakh"],
+  ["7 Series", "sedan", "1.95 crore"],
+  ["X1", "suv", "52.90 lakh"],
+  ["X3", "suv", "69.90 – 78.20 lakh"],
+  ["X5", "suv", "96.90 lakh – 1.13 crore"],
+  ["X7", "suv", "1.26 – 1.39 crore"],
+  ["iX1", "electric", "54.70 lakh"],
+  ["i4", "electric", "72.50 – 77.50 lakh"],
+  ["iX", "electric", "1.40 crore"],
+  ["i7", "electric", "1.95 – 2.65 crore"],
+  ["M2", "m", "1.06 – 1.66 crore"],
+  ["M5", "m", "2.12 crore"],
+  ["XM", "m", "2.55 crore"]
+];
+
+const list = document.getElementById("list");
+list.innerHTML = CARS.map(([name, type, price]) =>
+  `<details data-type="${type}"><summary>🚗 BMW ${name}</summary><p class="price">Rs. ${price}</p></details>`
+).join("");
+
+const buttons = document.querySelectorAll("[data-filter]");
+function filterCars(type) {
+  list.querySelectorAll("details").forEach(card => {
+    card.hidden = type !== "all" && card.dataset.type !== type;
+  });
+  buttons.forEach(b => b.classList.toggle("active", b.dataset.filter === type));
+}
+buttons.forEach(b => b.addEventListener("click", () => filterCars(b.dataset.filter)));
+filterCars(FIRST_FILTER);
+
+// Fade sections in on scroll
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add("show");
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: FADE_START });
+  document.querySelectorAll("section").forEach(s => {
+    // Very tall sections skip the fade so they never stay hidden
+    if (s.offsetHeight * FADE_START < window.innerHeight) {
+      s.classList.add("fade");
+      observer.observe(s);
+    }
+  });
+}
+</script>
+</body>
+</html>
